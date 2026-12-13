@@ -29,7 +29,7 @@ export default function TermsPage() {
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
           Terms of Service
         </h1>
-        <p className="mt-2 text-sm text-ink-muted">Last updated: 16 November 2026</p>
+        <p className="mt-2 text-sm text-ink-muted">Last updated: 13 December 2026</p>
 
         <div className="mt-10 space-y-10 text-[15px] leading-relaxed text-ink/80">
           <Section title="Acceptance">
@@ -63,11 +63,7 @@ export default function TermsPage() {
 
           <Section title="Free Plan & Pro">
             <p>
-              PhacoTrack has a free plan and a paid Pro subscription. The free
-              plan includes a limited number of saved cases and AI scans; the
-              current limits are shown in the app and may change. Pro removes
-              these limits and adds features such as full Insights, PDF case
-              reports, encrypted backup export, and encrypted cloud sync.
+              PhacoTrack has a free plan and a paid Pro subscription. The free plan includes a limited number of saved cases and AI scans. Pro removes the case limit, gives you more AI scans each day, and adds features such as full Insights, PDF case reports, encrypted backup files, and cloud sync. The current limits for both plans are shown in the app and may change.
             </p>
           </Section>
 
@@ -142,7 +138,9 @@ export default function TermsPage() {
             <p>
               You are responsible for keeping backups of important data. On the
               free plan your cases are stored only on your device, so deleting
-              the app deletes them.
+              the app deletes them. With Pro, cloud sync keeps a copy of your
+              cases on our server, but we cannot guarantee it against loss
+              &mdash; keep your own backup files as well.
             </p>
             <p>
               To the extent allowed by law, we are not liable for any losses

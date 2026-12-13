@@ -18,9 +18,9 @@ const pro = [
   "Unlimited cases",
   "More AI scans every day",
   "Every Insights detail screen, chart and benchmark",
-  "SIA calculator and lens & formula comparison",
+  "SIA analysis and lens & formula comparison",
   "PDF case reports and password-locked backup",
-  "Encrypted cloud sync across your devices",
+  "Cloud sync across your devices, patient details encrypted",
 ];
 
 export default function Pricing() {

@@ -28,70 +28,48 @@ export default function PrivacyPage() {
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
           Privacy Policy
         </h1>
-        <p className="mt-2 text-sm text-ink-muted">Last updated: 16 November 2026</p>
+        <p className="mt-2 text-sm text-ink-muted">Last updated: 13 December 2026</p>
 
         <div className="mt-10 space-y-10 text-[15px] leading-relaxed text-ink/80">
           <Section title="What We Collect">
             <p>
-              PhacoTrack stores the cataract surgery case data you enter: pre-op
-              measurements, intra-op details, IOL data, and post-op follow-up.
+              PhacoTrack stores the cataract surgery case data you enter: pre-op measurements, intra-op details, IOL data, and post-op follow-up.
             </p>
             <p>
-              Patient identity fields &mdash; name, hospital number, date of
-              birth, gender, and notes &mdash; remain on your device. When synced
-              to our server, these fields are encrypted on-device with
-              AES-256-GCM using a key derived from your Apple account.
+              Patient identity fields &mdash; name, hospital number, date of birth, gender, and notes &mdash; remain on your device. When synced to our server, these fields are encrypted on-device with AES-256-GCM using a key derived from your Apple account. The rest of a synced case &mdash; measurements, surgery details and outcomes &mdash; is stored on our server without this extra encryption.
             </p>
           </Section>
 
           <Section title="Account & Cloud Sync">
             <p>
-              Sign in with Apple is optional. You can use the app and run a
-              limited number of AI scans without signing in. When you do sign
-              in, we receive your Apple-issued user identifier and (if you
-              choose to share it) your name and email. We store an authentication token on the
-              server so you can stay signed in without re-entering credentials.
+              Sign in with Apple is optional. You can use the app and run a limited number of AI scans without signing in. When you do sign in, we receive your Apple-issued user identifier and, if you choose to share them, your first name and email address. We store a sign-in token on our server so you can stay signed in without signing in again.
             </p>
             <p>
-              Cloud sync requires a Pro subscription. Free-tier data stays on
-              your device only and is never uploaded to our server. With Pro,
-              your case data syncs across your signed-in devices through our
-              server. Your app preferences and surgeon setup (equipment and
-              defaults) sync between your devices through your own iCloud
-              account, run by Apple &mdash; not through our server.
+              Cloud sync requires a Pro subscription. Without Pro, your case data stays on your device and is never uploaded to our server. With Pro, your case data syncs across your signed-in devices through our server. Your app preferences and surgeon setup (equipment and defaults) sync between your devices through your own iCloud account, run by Apple &mdash; not through our server.
             </p>
             <p>
-              Patient identity fields are stored on our server only in encrypted
-              form, and all data transfers use HTTPS. Because the encryption key
-              is tied to your Apple account, we technically have the ability to
-              decrypt these fields. As a matter of policy, we do not.
+              Patient identity fields are stored on our server only in encrypted form, and all data transfers use HTTPS. Because the encryption key is derived from your Apple account identifier, which our server also holds, we technically have the ability to decrypt these fields. As a matter of policy, we do not.
             </p>
             <p>
-              You can delete your account from Settings at any time. Doing so
-              permanently removes your data from our server.
+              You can delete your account from Settings at any time. Doing so permanently removes your data from our server.
             </p>
           </Section>
 
           <Section title="Subscriptions & Billing">
             <p>
-              Subscriptions are processed by Apple through the App Store. Apple
-              shares a transaction record with us so we can confirm your Pro
-              status across your devices &mdash; this includes a unique
-              transaction identifier and an opaque account token tied to your
-              Apple ID. We do not receive your payment card details.
+              Subscriptions are processed by Apple through the App Store. Apple shares a transaction record with us so we can confirm your Pro status across your devices &mdash; this includes a unique transaction identifier and an account token the app adds to the purchase to link it to your PhacoTrack account. We do not receive your payment card details.
             </p>
             <p>
-              Subscription management (upgrade, downgrade, cancellation,
-              refund) is handled by Apple in your Apple ID settings.
+              Subscription management (upgrade, downgrade, cancellation, refund) is handled by Apple in your Apple ID settings.
             </p>
           </Section>
 
           <Section title="AI Document Scanning">
             <p>
               When you scan a clinical document, the image is uploaded to our
-              server and processed by Google (Gemini) for measurement
-              extraction, with Anthropic (Claude) as a backup if the primary
-              service is unavailable. An internet connection is required.
+              server and processed by Google (Gemini) to extract the
+              measurements, with Anthropic (Claude) as a backup if Google is
+              unavailable. An internet connection is required.
             </p>
             <p>
               The app does not attach patient details to the request. Clinical
@@ -133,12 +111,7 @@ export default function PrivacyPage() {
 
           <Section title="Analytics">
             <p>
-              PhacoTrack collects anonymous usage analytics, such as which
-              screens are opened or whether a feature was used, to help us
-              improve the app. Analytics are processed by TelemetryDeck, which
-              never receives patient data, case content, free text, or
-              personally identifying information. No advertising identifiers or
-              persistent user IDs are used. You can opt out in Settings.
+              PhacoTrack collects anonymous usage analytics, such as which screens are opened or whether a feature was used, to help us improve the app. Analytics are processed by TelemetryDeck, which never receives patient data, case content, free text, or personally identifying information. No advertising identifiers are used. To count users, each installation has a random identifier that is hashed before TelemetryDeck stores it; it is not linked to your account or your patients. You can opt out in Settings &rarr; Anonymous Analytics.
             </p>
           </Section>
 
@@ -151,15 +124,16 @@ export default function PrivacyPage() {
               <li>
                 <strong>Apple</strong> &mdash; Sign in with Apple
                 (authentication), the App Store (subscriptions), and iCloud
-                Calendar (if you enable calendar integration).
+                (your app preferences and surgeon setup, and your calendar if
+                you enable calendar integration).
               </li>
               <li>
-                <strong>Railway (United States)</strong> &mdash; hosts our
+                <strong>Railway (Singapore)</strong> &mdash; hosts our
                 server and database.
               </li>
               <li>
-                <strong>Google</strong> &mdash; processes scan images for
-                measurement extraction (Gemini).
+                <strong>Google</strong> &mdash; processes scan images to
+                extract measurements (Gemini).
               </li>
               <li>
                 <strong>Anthropic</strong> &mdash; processes scan images as a
@@ -167,7 +141,7 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>TelemetryDeck</strong> &mdash; receives anonymous
-                in-app usage analytics from the iOS app.
+                in-app usage analytics.
               </li>
               <li>
                 <strong>Vercel Web Analytics</strong> &mdash; receives
@@ -219,21 +193,15 @@ export default function PrivacyPage() {
             </p>
           </Section>
 
-          <Section title="Cross-Border Transfer">
+          <Section title="Where Your Data Is Processed">
             <p>
-              When you use cloud sync or AI scanning, your data is transmitted to
-              and processed on servers in the United States. By using these
-              features, you consent to this transfer.
+              Our server and database are hosted by Railway in Singapore. AI scanning sends scan images to Google and, as a backup, Anthropic, which may process them in the United States or other countries. When you use cloud sync or AI scanning, your data may therefore be processed outside your own country. By using these features, you consent to this transfer.
             </p>
           </Section>
 
           <Section title="Your Rights">
             <p>
-              You may request access to, correction of, or deletion of your
-              personal data at any time. Account deletion is available in-app.
-              If you live in the European Union, you have additional rights under
-              GDPR, including the right to receive your data in a portable format
-              and to object to certain uses of it.
+              You may request access to, correction of, or deletion of your personal data at any time. Account deletion is available in-app. If you live in the European Union or Thailand, you have additional rights under the GDPR or Thailand&rsquo;s Personal Data Protection Act (PDPA), including the right to receive your data in a portable format and to object to certain uses of it.
             </p>
           </Section>
 
