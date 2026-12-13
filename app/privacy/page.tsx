@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — PhacoTrack",
   description: "PhacoTrack privacy policy — how we handle your data.",
-  alternates: { canonical: "https://phacotrack.com/privacy" },
+  alternates: { canonical: "https://www.phacotrack.com/privacy" },
   openGraph: {
     title: "Privacy Policy — PhacoTrack",
     description: "How PhacoTrack handles patient data, encryption, and cloud sync.",
-    url: "https://phacotrack.com/privacy",
+    url: "https://www.phacotrack.com/privacy",
     type: "article",
     siteName: "PhacoTrack",
   },
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <Header />
-      <main className="mx-auto max-w-[720px] px-6 pt-28 pb-20">
+      <Navbar />
+      <main id="content" className="mx-auto max-w-[720px] px-6 pt-32 pb-24">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
           Privacy Policy
         </h1>
@@ -251,34 +251,8 @@ export default function PrivacyPage() {
           </Section>
         </div>
       </main>
+      <Footer />
     </>
-  );
-}
-
-function Header() {
-  return (
-    <nav className="fixed top-0 right-0 left-0 z-50 bg-surface/80 shadow-sm backdrop-blur-xl">
-      <div className="mx-auto flex max-w-[720px] items-center justify-between px-6 py-4">
-        <Link href="/" className="flex items-center gap-2.5">
-          <Image
-            src="/app-icon-small.png"
-            alt="PhacoTrack"
-            width={32}
-            height={32}
-            className="rounded-[7px]"
-          />
-          <span className="text-base font-semibold tracking-tight text-ink">
-            PhacoTrack
-          </span>
-        </Link>
-        <Link
-          href="/"
-          className="text-sm font-medium text-ink-muted transition-colors hover:text-ink"
-        >
-          &larr; Home
-        </Link>
-      </div>
-    </nav>
   );
 }
 

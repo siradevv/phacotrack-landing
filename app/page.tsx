@@ -1,31 +1,31 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Problem from "@/components/Problem";
-import Solution from "@/components/Solution";
-import AppTour from "@/components/AppTour";
+import ScanTypes from "@/components/ScanTypes";
+import HowItWorks from "@/components/HowItWorks";
+import Standards from "@/components/Standards";
 import Features from "@/components/Features";
-import Comparison from "@/components/Comparison";
-import Trust from "@/components/Trust";
+import Privacy from "@/components/Privacy";
 import Pricing from "@/components/Pricing";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="content">
         <Hero />
-        <Problem />
-        <Solution />
-        <AppTour />
+        <ScanTypes />
+        <HowItWorks />
+        <Standards />
         <Features />
-        <Comparison />
-        <Trust />
+        <Privacy />
         <Pricing />
         <FAQ />
         <FinalCTA />
       </main>
+      <Footer />
     </>
   );
 }

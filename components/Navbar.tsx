@@ -1,143 +1,137 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { APP_STORE_URL } from "@/lib/links";
 
 const links = [
-  { label: "Features", href: "#features" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Features", href: "/#features" },
+  { label: "Privacy", href: "/#privacy" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const triggerRef = useRef<HTMLButtonElement | null>(null);
-  const firstMenuItemRef = useRef<HTMLAnchorElement | null>(null);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Escape closes the menu and gives focus back to the button.
   useEffect(() => {
-    if (!menuOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
-    firstMenuItemRef.current?.focus();
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      document.removeEventListener("keydown", onKey);
-      triggerRef.current?.focus();
-    };
-  }, [menuOpen]);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const solid = scrolled || open;
 
   return (
-    <nav
-      className={`fixed top-0 right-0 left-0 z-50 transition-[background-color,box-shadow] duration-300 ${
-        scrolled
-          ? "bg-surface/80 shadow-sm backdrop-blur-xl"
-          : "bg-transparent"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-200 ${
+        solid
+          ? "border-b border-line/80 bg-surface/80 backdrop-blur-xl backdrop-saturate-150"
+          : "border-b border-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4">
-        {/* Logo */}
-        <a href="#" className="flex items-center gap-2.5">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-6"
+      >
+        <Link href="/" className="flex items-center gap-2.5" aria-label="PhacoTrack home">
           <Image
             src="/app-icon-small.png"
-            alt="PhacoTrack"
-            width={36}
-            height={36}
+            alt=""
+            width={32}
+            height={32}
             className="rounded-[8px]"
           />
-          <span className="text-lg font-semibold tracking-tight text-ink">
+          <span className="text-[17px] font-semibold tracking-[-0.01em] text-ink">
             PhacoTrack
           </span>
-        </a>
+        </Link>
 
-        {/* Desktop links */}
-        <div className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
+        <div className="hidden items-center gap-7 md:flex">
+          {links.map((l) => (
             <a
-              key={link.href}
-              href={link.href}
-              className="text-[15px] font-medium text-ink-muted transition-colors hover:text-ink"
+              key={l.href}
+              href={l.href}
+              className="text-[14px] text-ink-muted transition-colors hover:text-ink"
             >
-              {link.label}
+              {l.label}
             </a>
           ))}
           <a
             href={APP_STORE_URL}
-            className="rounded-full bg-ink px-5 py-2 text-[15px] font-semibold text-surface transition-opacity hover:opacity-85"
+            className="rounded-full bg-accent px-4 py-1.5 text-[14px] font-semibold text-white transition-colors hover:bg-accent-strong"
           >
             Download
           </a>
         </div>
 
-        {/* Mobile hamburger */}
         <button
-          ref={triggerRef}
-          className="relative z-50 flex h-11 w-11 items-center justify-center md:hidden"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
+          ref={buttonRef}
+          type="button"
+          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full md:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
           aria-controls="mobile-menu"
         >
-          <div className="flex w-5 flex-col gap-[5px]">
+          <span className="relative block h-3 w-[18px]" aria-hidden="true">
             <span
-              className={`block h-[2px] w-full bg-ink transition-transform duration-300 ${
-                menuOpen ? "translate-y-[7px] rotate-45" : ""
+              className={`absolute left-0 h-[1.5px] w-full rounded bg-ink transition-transform duration-200 ${
+                open ? "top-[5px] rotate-45" : "top-0"
               }`}
             />
             <span
-              className={`block h-[2px] w-full bg-ink transition-opacity duration-300 ${
-                menuOpen ? "opacity-0" : ""
+              className={`absolute left-0 h-[1.5px] w-full rounded bg-ink transition-transform duration-200 ${
+                open ? "top-[5px] -rotate-45" : "top-[10px]"
               }`}
             />
-            <span
-              className={`block h-[2px] w-full bg-ink transition-transform duration-300 ${
-                menuOpen ? "-translate-y-[7px] -rotate-45" : ""
-              }`}
-            />
-          </div>
+          </span>
         </button>
-      </div>
+      </nav>
 
-      {/* Mobile menu overlay */}
-      {menuOpen && (
-        <div
-          id="mobile-menu"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site navigation"
-          className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-surface/95 backdrop-blur-xl md:hidden"
-        >
-          {links.map((link, i) => (
-            <a
-              key={link.href}
-              href={link.href}
-              ref={i === 0 ? firstMenuItemRef : undefined}
-              className="text-2xl font-semibold text-ink"
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.label}
-            </a>
-          ))}
-          <a
-            href={APP_STORE_URL}
-            className="mt-4 rounded-full bg-ink px-8 py-3 text-lg font-semibold text-surface"
-            onClick={() => setMenuOpen(false)}
-          >
-            Download
-          </a>
+      {open && (
+        <div id="mobile-menu" className="border-t border-line/80 md:hidden">
+          <ul className="mx-auto max-w-[1120px] px-6 py-3">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  className="block py-3 text-[17px] text-ink"
+                  onClick={() => setOpen(false)}
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+            <li className="pt-2 pb-3">
+              <a
+                href={APP_STORE_URL}
+                className="block rounded-xl bg-accent py-3 text-center text-[17px] font-semibold text-white"
+              >
+                Download on the App Store
+              </a>
+            </li>
+          </ul>
         </div>
       )}
-    </nav>
+    </header>
   );
 }
