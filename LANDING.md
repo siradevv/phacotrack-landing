@@ -44,24 +44,27 @@ phacotrack-landing/
 │   ├── opengraph-image.tsx     # share card (built once)
 │   ├── icon.png, robots.ts, sitemap.ts
 └── components/
-    ├── Navbar.tsx              # sticky header, mobile menu ('use client' — the only client component)
-    ├── Hero.tsx                # headline + three phones
-    ├── ScanTypes.tsx           # "AI scanning reads" strip
+    ├── Navbar.tsx              # sticky header, light-on-dark over the hero, mobile menu (client)
+    ├── Hero.tsx                # dark hero: headline, phone, rings, live cards
+    ├── ScanTypes.tsx           # "AI scanning reads" ticker
     ├── HowItWorks.tsx          # 3 steps: scan → operate & follow up → outcomes
-    ├── Standards.tsx           # published standards band (same figures as the app)
-    ├── Features.tsx            # SIA + Patients cards, six small cards
-    ├── Privacy.tsx             # four privacy points
+    ├── Outcomes.tsx            # animated error histogram + bars against the published standards
+    ├── Features.tsx            # cards showing real app pieces (follow-ups, reminder, timer, SIA…)
+    ├── PlacidoRings.tsx        # the ring motif
+    ├── motion/                 # MotionRoot, ScrollStory, LiveTimer, CipherText (client)
+    ├── Privacy.tsx             # encryption demo + privacy points
     ├── Pricing.tsx             # Free vs Pro (checked against app 1.3)
     ├── FAQ.tsx                 # native <details>, no JavaScript
     ├── FinalCTA.tsx, Footer.tsx
     └── Phone.tsx, Icon.tsx, Section.tsx, AppStoreBadge.tsx   # shared pieces
 ```
 
-## Design (rebuilt 2026-12-13)
-- **Brand blue = the app's AccentColor**: `#2A7BE0` light, `#4A91F0` dark. Tokens live in `globals.css` (`accent`, `surface`, `surface-alt`, `card`, `ink`, `ink-muted`, `line`, `positive`, `band`); dark mode overrides them under `prefers-color-scheme: dark`.
-- System font (SF Pro), bold titles with tight tracking, regular small text — the same "do what Apple would do" rule as the app.
-- **No scroll fade-ins or entrance animation** — content shows straight away, like the app. Hover effects only on things you can click.
-- Screenshots: take them from the app's **Sample Practice** on the review simulator (made-up patients only, UK date format, status bar 9:41), then `cwebp -q 80 -resize 660 0`. Never use real patients.
+## Design (rebuilt 2026-12-13, second pass the same day)
+- **Owner asked for a more professional, less template look with animation** (2026-12-13). Dark "night" sections (hero, outcomes, download) alternate with light ones; an ophthalmic **Placido-ring** motif; editorial section headers (hairline rule, mono index "01 — How it works", big headline with the lead beside it); real app pieces built in HTML instead of icon cards.
+- **Brand blue = the app's AccentColor**: `#2A7BE0` light, `#4A91F0` dark. Tokens live in `globals.css`; dark mode overrides the light sections only (night sections stay dark).
+- System font (SF Pro) + system mono for labels — no downloaded fonts.
+- **Motion** (website only — the app keeps its own no-entrance-motion rule): `components/motion/MotionRoot.tsx` is the one script for scroll effects; sections just add `data-reveal`, `data-animate` (+ `data-grow-x/-y` bars), `data-count`, `data-parallax`. Hero entrance is CSS-only (`.intro-*`, `.line-mask`). `ScrollStory` = sticky "How it works"; `LiveTimer`, `CipherText` = small live demos. Hidden "before" states apply only under `html.js`, and everything is switched off for Reduce Motion.
+- Screenshots: take them from the app's **Sample Practice** on the review simulator (made-up patients only, UK date format, status bar 9:41), then `cwebp -q 80 -resize 660 0`. Never use real patients. Chart figures in `Outcomes.tsx` are the Sample Practice's (labelled as such).
 - Every claim must match the app and server — the free vs Pro lists, the standards and the privacy lines were checked against 1.3 on 2026-12-13.
 
 ## Status

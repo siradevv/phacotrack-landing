@@ -7,6 +7,7 @@ const columns = [
     title: "App",
     links: [
       { label: "How It Works", href: "/#how-it-works" },
+      { label: "Outcomes", href: "/#outcomes" },
       { label: "Features", href: "/#features" },
       { label: "Pricing", href: "/#pricing" },
       { label: "FAQ", href: "/#faq" },
@@ -31,7 +32,7 @@ const columns = [
 export default function Footer() {
   return (
     <footer className="border-t border-line bg-surface-alt">
-      <div className="mx-auto max-w-[1120px] px-6 py-14">
+      <div className="mx-auto max-w-[1180px] px-6 py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-2.5" aria-label="PhacoTrack home">

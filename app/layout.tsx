@@ -4,6 +4,7 @@ import "./globals.css";
 import { US_MONTHLY_USD, US_YEARLY_USD } from "@/lib/pricing";
 import { APP_STORE_ID, APP_STORE_URL, MIN_IOS, SITE_URL } from "@/lib/links";
 import { faqs } from "@/lib/faq";
+import MotionRoot from "@/components/motion/MotionRoot";
 
 const TITLE = "PhacoTrack — Cataract Surgery Logbook & Outcomes for iPhone";
 const DESCRIPTION =
@@ -96,7 +97,12 @@ const structuredData = [
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB">
+    // `js` is added before first paint so scroll-reveal "before" states only
+    // apply when the script that reveals them will run.
+    <html lang="en-GB" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="bg-surface text-ink antialiased">
         <a
           href="#content"
@@ -110,6 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
+        <MotionRoot />
         <Analytics />
       </body>
     </html>

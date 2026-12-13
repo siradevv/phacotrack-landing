@@ -2,7 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ScanTypes from "@/components/ScanTypes";
 import HowItWorks from "@/components/HowItWorks";
-import Standards from "@/components/Standards";
+import Outcomes from "@/components/Outcomes";
 import Features from "@/components/Features";
 import Privacy from "@/components/Privacy";
 import Pricing from "@/components/Pricing";
@@ -13,12 +13,12 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <>
-      <Navbar />
+      <Navbar overDarkHero />
       <main id="content">
         <Hero />
         <ScanTypes />
         <HowItWorks />
-        <Standards />
+        <Outcomes />
         <Features />
         <Privacy />
         <Pricing />

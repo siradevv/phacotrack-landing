@@ -1,57 +1,79 @@
-// Shared section shell and heading so every section has the same rhythm.
+// Section shell and the editorial section header: a hairline rule, a small
+// mono index ("01 — How it works"), then a large headline with the lead
+// text set beside it on wide screens.
 
 export function Section({
   id,
   children,
   className = "",
   tone = "plain",
+  labelledBy,
 }: {
   id?: string;
   children: React.ReactNode;
   className?: string;
   tone?: "plain" | "alt";
+  labelledBy?: string;
 }) {
   return (
     <section
       id={id}
-      className={`py-20 sm:py-24 lg:py-32 ${tone === "alt" ? "bg-surface-alt" : ""} ${className}`}
+      aria-labelledby={labelledBy}
+      className={`py-24 sm:py-28 lg:py-36 ${tone === "alt" ? "bg-surface-alt" : ""} ${className}`}
     >
-      <div className="mx-auto max-w-[1120px] px-6">{children}</div>
+      <div className="mx-auto max-w-[1180px] px-6">{children}</div>
     </section>
   );
 }
 
-export function SectionHeading({
-  eyebrow,
+export function SectionHeader({
+  index,
+  label,
   title,
   lead,
-  align = "center",
   id,
+  dark = false,
 }: {
-  eyebrow?: string;
+  index: string;
+  label: string;
   title: React.ReactNode;
   lead?: React.ReactNode;
-  align?: "center" | "left";
-  /** id for aria-labelledby on the parent section. */
   id?: string;
+  dark?: boolean;
 }) {
-  const centered = align === "center";
   return (
-    <div className={centered ? "mx-auto max-w-[720px] text-center" : "max-w-[620px]"}>
-      {eyebrow && (
-        <p className="mb-3 text-[15px] font-semibold text-accent">{eyebrow}</p>
-      )}
-      <h2
-        id={id}
-        className="text-[2rem] leading-[1.1] font-bold tracking-[-0.025em] text-balance text-ink sm:text-[2.5rem] lg:text-[3rem]"
+    <header>
+      <div
+        data-reveal="fade"
+        className={`flex items-center gap-4 border-t pt-5 font-mono text-[12px] tracking-[0.14em] uppercase ${
+          dark ? "border-white/15 text-white/55" : "border-line text-ink-muted"
+        }`}
       >
-        {title}
-      </h2>
-      {lead && (
-        <p className="mt-5 text-[1.0625rem] leading-relaxed text-pretty text-ink-muted sm:text-[1.1875rem]">
-          {lead}
-        </p>
-      )}
-    </div>
+        <span className={dark ? "text-accent-bright" : "text-accent"}>{index}</span>
+        <span>{label}</span>
+      </div>
+      <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+        <h2
+          id={id}
+          data-reveal
+          className={`text-[2.4rem] leading-[1.02] font-semibold tracking-[-0.04em] text-balance sm:text-[3.25rem] lg:text-[4rem] ${
+            dark ? "text-white" : "text-ink"
+          }`}
+        >
+          {title}
+        </h2>
+        {lead && (
+          <p
+            data-reveal
+            style={{ ["--d" as string]: "120ms" }}
+            className={`max-w-[30rem] text-[1.0625rem] leading-relaxed text-pretty sm:text-[1.1875rem] lg:pb-2 ${
+              dark ? "text-white/65" : "text-ink-muted"
+            }`}
+          >
+            {lead}
+          </p>
+        )}
+      </div>
+    </header>
   );
 }
